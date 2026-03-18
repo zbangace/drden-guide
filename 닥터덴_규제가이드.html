@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>닥터덴 — 규제 준수 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --teal: #0b7a75;
+    --teal-light: #14a39d;
+    --teal-pale: #e6f4f4;
+    --red: #c0392b;
+    --red-pale: #fdf0ef;
+    --green: #1a7a4a;
+    --green-pale: #edf7f2;
+    --gold: #c9860a;
+    --gold-pale: #fdf5e6;
+    --grey: #6b7280;
+    --light: #f4f6f8;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-muted: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #f0f3f7;
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-badge {
+    background: var(--teal);
+    color: white;
+    font-size: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .header-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: white;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 65px;
+    z-index: 99;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-inner a {
+    text-decoration: none;
+    color: var(--grey);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 14px 20px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-inner a:hover, .nav-inner a.active {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 60%, #0b5c58 100%);
+    color: white;
+    padding: 64px 32px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal-light);
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    line-height: 1.8;
+  }
+  .hero-tags {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.75rem;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 120px;
+  }
+  .sidebar-title {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding-left: 12px;
+  }
+  .sidebar-menu {
+    list-style: none;
+  }
+  .sidebar-menu li a {
+    display: block;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    color: var(--grey);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    border-radius: 0 4px 4px 0;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .sidebar-menu li a:hover {
+    color: var(--teal);
+    border-left-color: var(--teal);
+    background: var(--teal-pale);
+  }
+  .sidebar-menu li a.sub {
+    padding-left: 22px;
+    font-size: 0.77rem;
+    font-weight: 400;
+  }
+
+  /* ── CONTENT ── */
+  .content { flex: 1; min-width: 0; }
+
+  /* ── SECTION ── */
+  .section {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .section-header {
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .icon-teal { background: var(--teal-pale); }
+  .icon-red { background: var(--red-pale); }
+  .icon-green { background: var(--green-pale); }
+  .icon-gold { background: var(--gold-pale); }
+
+  .section-title-wrap {}
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-body { padding: 24px 28px; }
+
+  /* ── TABLE ── */
+  .req-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+  }
+  .req-table thead th {
+    background: var(--light);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border);
+  }
+  .req-table tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .req-table tbody tr:last-child td { border-bottom: none; }
+  .req-table tbody tr:hover { background: #fafbfc; }
+  .req-table td:first-child {
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .req-table td.example {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--teal);
+    background: var(--teal-pale);
+  }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .badge-required { background: #fff0f0; color: #c0392b; border: 1px solid #f5c6c6; }
+  .badge-optional { background: #f0f7ff; color: #2563eb; border: 1px solid #bfdbfe; }
+  .badge-note { background: var(--gold-pale); color: var(--gold); border: 1px solid #f5d89a; }
+
+  /* ── FONT RULE ── */
+  .font-rule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .font-box {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .font-box-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .font-size-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .font-size-items {
+    font-size: 0.82rem;
+    color: var(--text);
+    margin-top: 4px;
+    line-height: 1.7;
+  }
+
+  /* ── ALLOWED / FORBIDDEN ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  .compare-box {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .compare-header {
+    padding: 10px 16px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .compare-header.bad { background: #fde8e8; color: #b91c1c; }
+  .compare-header.good { background: #dcfce7; color: #15803d; }
+  .compare-items { background: white; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; }
+  .compare-item {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .compare-item:last-child { border-bottom: none; }
+  .compare-item .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+  .dot-bad { background: #fecaca; color: #b91c1c; }
+  .dot-good { background: #bbf7d0; color: #15803d; }
+  .compare-item span { color: var(--text); }
+  .compare-item .strike { text-decoration: line-through; color: #b91c1c; }
+
+  /* ── RULE LIST ── */
+  .rule-list { list-style: none; }
+  .rule-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .rule-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .rule-num {
+    width: 28px;
+    height: 28px;
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+    margin-top: 1px;
+  }
+  .rule-content { flex: 1; }
+  .rule-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .rule-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .rule-tag {
+    margin-top: 6px;
+    display: inline-block;
+    background: var(--teal-pale);
+    color: var(--teal);
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── EFFECT BOX ── */
+  .effect-box {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+    border-radius: 10px;
+    padding: 20px 24px;
+    color: white;
+    margin-bottom: 16px;
+  }
+  .effect-box-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 10px;
+  }
+  .effect-items { display: flex; flex-direction: column; gap: 8px; }
+  .effect-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .effect-bullet {
+    color: var(--teal-light);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── EXPRESSION TABLE ── */
+  .expr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+  .expr-table thead th {
+    padding: 10px 14px;
+    background: var(--light);
+    border-bottom: 2px solid var(--border);
+    font-weight: 700;
+    font-size: 0.77rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    text-align: left;
+  }
+  .expr-table tbody tr:nth-child(even) { background: #fafbfc; }
+  .expr-table tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .expr-table tbody tr:last-child td { border-bottom: none; }
+  .bad-expr {
+    color: #b91c1c;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    text-decoration: line-through;
+    text-decoration-color: #f87171;
+  }
+  .good-expr {
+    color: var(--green);
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+  }
+  .reason-text { color: var(--text-muted); font-size: 0.8rem; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+  .alert:last-child { margin-bottom: 0; }
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: var(--gold-pale); border-left: 3px solid var(--gold); }
+  .alert-danger { background: var(--red-pale); border-left: 3px solid var(--red); }
+  .alert-info { background: var(--teal-pale); border-left: 3px solid var(--teal); }
+  .alert-title { font-weight: 700; margin-bottom: 3px; }
+
+  /* ── SUMMARY CARD ── */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .sum-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .sum-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .sum-icon {
+    font-size: 1.4rem;
+  }
+  .sum-label {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .sum-value {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .sum-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--light);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.87rem;
+  }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    background: white;
+  }
+  .check-text { font-weight: 500; color: var(--text); }
+  .check-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 32px;
+    font-size: 0.78rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  /* ── SMALL TAG ── */
+  .tag-inline {
+    display: inline-block;
+    background: var(--teal-pale);
+    color: var(--teal);
+    border: 1px solid #a7d7d5;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 800px) {
+    .container { flex-direction: column; padding: 24px 16px 60px; }
+    .sidebar { width: 100%; position: static; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .font-rule-grid { grid-template-columns: 1fr; }
+    .summary-row { grid-template-columns: 1fr; }
+    .header-inner { padding: 14px 16px; }
+    .nav-inner { padding: 0 16px; }
+    .section-body { padding: 18px 16px; }
+    .hero { padding: 40px 16px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      🦷 닥터덴
+      <span class="logo-badge">의약외품</span>
+    </div>
+    <div class="header-sub">규제 준수 가이드 v1.0 · 2025</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#overview">📋 제품 개요</a>
+    <a href="#package">📦 패키지 표기</a>
+    <a href="#fontsize">🔤 글자 크기</a>
+    <a href="#ad">📢 광고 규정</a>
+    <a href="#forbidden">🚫 금지 표현</a>
+    <a href="#table">⚖️ 표현 비교표</a>
+    <a href="#checklist">✅ 최종 체크리스트</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Dr.Den Compliance Guide</div>
+    <h1>패키지 & 상세페이지<br><em>규제 준수 가이드</em></h1>
+    <p class="hero-desc">약사법 제65조 및 식품의약품안전처 고시(2024.7.22 개정)에 따른<br>의약외품 표기·광고 기준을 한 페이지로 정리했습니다.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">허가번호 제5149호</span>
+      <span class="hero-tag">의약외품 분류 48500</span>
+      <span class="hero-tag">허가일 2025.03.13</span>
+      <span class="hero-tag">제조사 (주)성원제약</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">목차</div>
+    <ul class="sidebar-menu">
+      <li><a href="#overview">제품 기본 정보</a></li>
+      <li><a href="#package">패키지 필수 기재사항</a></li>
+      <li><a href="#fontsize" class="sub">└ 글자 크기 규정</a></li>
+      <li><a href="#ad">온라인 광고 원칙</a></li>
+      <li><a href="#forbidden">절대 금지 표현</a></li>
+      <li><a href="#ingredients">성분 관련 주의</a></li>
+      <li><a href="#table">허용 vs 금지 비교</a></li>
+      <li><a href="#checklist">최종 체크리스트</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-row">
+      <div class="sum-card">
+        <div class="sum-card-top">
+          <span class="sum-icon">📄</span>
+          <span class="sum-label">허가 번호</span>
+        </div>
+        <div class="sum-value">제 5149호</div>
+        <div class="sum-sub">서울지방식품의약품안전청</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-card-top">
+          <span class="sum-icon">🏷️</span>
+          <span class="sum-label">분류 코드</span>
+        </div>
+        <div class="sum-value">48500</div>
+        <div class="sum-sub">구강 내 탈·부착 기기 세척·소독제</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-card-top">
+          <span class="sum-icon">📅</span>
+          <span class="sum-label">유효 기간</span>
+        </div>
+        <div class="sum-value">36개월</div>
+        <div class="sum-sub">제조일로부터 · 실온(1~30℃) 보관</div>
+      </div>
+    </div>
+
+    <!-- ① 제품 개요 -->
+    <section class="section" id="overview">
+      <div class="section-header">
+        <div class="section-icon icon-teal">📋</div>
+        <div class="section-title-wrap">
+          <div class="section-label">Section 01</div>
+          <div class="section-title">허가된 효능·효과 (이것만 광고 가능)</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <div>허가된 효능·효과 범위 내에서만 광고 가능합니다. 아래 두 가지 내용이 <strong>유일하게 허용된 표현의 근거</strong>입니다.</div>
+        </div>
+        <div class="effect-box">
+          <div class="effect-box-label">허가된 효능·효과 — 약사법 제65조 근거</div>
+          <div class="effect-items">
+            <div class="effect-item">
+              <span class="effect-bullet">①</span>
+              <span>의치(틀니) 및 치아교정기의 <strong>세정 및 살균</strong></span>
+            </div>
+            <div class="effect-item">
+              <span class="effect-bullet">②</span>
+              <span>의치(틀니) 및 치아교정기에 침착되어 있는 <strong>얼룩 및 플라그 제거</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-warn">
+          <span class="alert-icon">⚠️</span>
+          <div><strong>핵심 원칙:</strong> 허가증에 기재된 문구 그대로 사용하는 것이 가장 안전합니다. 이 범위를 조금이라도 벗어나면 위반입니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 패키지 -->
+    <section class="section" id="package">
+      <div class="section-header">
+        <div class="section-icon icon-teal">📦</div>
+        <div class="section-title-wrap">
+          <div class="section-label">Section 02</div>
+          <div class="section-title">패키지(용기·포장) 필수 기재사항</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="alert alert-info">
+          <span class="alert-icon">📌</span>
+          <div>약사법 제65조 및 의약외품 표시에 관한 규정(식약처 고시 제2024-39호)에 따라 <strong>모든 항목</strong>을 용기·포장에 표기해야 합니다.</div>
+        </div>
+        <table class="req-table">
+          <thead>
+            <tr>
+              <th>기재 항목</th>
+              <th>기재 예시 (닥터덴 기준)</th>
+              <th>필수 여부</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>제품명</td>
+              <td class="example">닥터덴구강장치세정제</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>"의약외품" 문자</td>
+              <td class="example">의약외품</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>제조업자 상호 및 주소</td>
+              <td class="example">(주)성원제약 / 경기도 고양시 일산동구 공릉천로473번길 78-35</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>제조번호 (LOT No.)</td>
+              <td class="example">LOT. 250001</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>사용기한</td>
+              <td class="example">2027.03.13까지 / 제조일로부터 36개월</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>내용량</td>
+              <td class="example">100g (용기 무게 제외)</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>주성분 및 분량</td>
+              <td class="example">탄산수소나트륨 BP 0.5g / 에탄올(95) KP 19.0g</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>효능·효과</td>
+              <td class="example">허가된 내용 그대로 기재</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>용법·용량</td>
+              <td class="example">거품 3~5회 분사 후 5분 뒤 헹굼</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>사용상 주의사항</td>
+              <td class="example">허가된 내용 그대로 기재 (6개 항목)</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>저장방법</td>
+              <td class="example">기밀용기, 실온(1~30℃) 보관</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>품목허가번호</td>
+              <td class="example">제 5149호</td>
+              <td><span class="badge badge-required">● 필수</span></td>
+            </tr>
+            <tr>
+              <td>성상</td>
+              <td class="example">무색~연한 노란색의 투명한 액제</td>
+              <td><span class="badge badge-optional">○ 권장</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert alert-warn" style="margin-top:16px;">
+          <span class="alert-icon">⚠️</span>
+          <div><strong>사용기한 표기 형식:</strong> "2027년03월13일", "2027.03.13까지", "사용기한: 2027.03.13" 등 정해진 형식으로만 표기해야 합니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 글자 크기 -->
+    <section class="section" id="fontsize">
+      <div class="section-header">
+        <div class="section-icon icon-gold">🔤</div>
+        <div class="section-title-wrap">
+          <div class="section-label">Section 03</div>
+          <div class="section-title">패키지 글자 크기 규정</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">의약외품 표시에 관한 규정 제4조에 따른 최소 글자 크기 기준입니다. 면적이 좁은 경우 주요 항목만 예외 없이 지켜야 합니다.</p>
+        <div class="font-rule-grid">
+          <div class="font-box">
+            <div class="font-box-label">🔴 7pt 이상 (면적 부족해도 필수)</div>
+            <div class="font-size-display">7 pt +</div>
+            <div class="font-size-items">
+              · 의약외품 명칭 (제품명)<br>
+              · "의약외품" 문자<br>
+              · 제조연월일 또는 사용기한
+            </div>
+          </div>
+          <div class="font-box">
+            <div class="font-box-label">🟠 6pt 이상 (면적 부족해도 필수)</div>
+            <div class="font-size-display">6 pt +</div>
+            <div class="font-size-items">
+              · 제조업자·수입자 상호<br>
+              · 제조번호<br>
+              · 기타 기재사항 (공간 부족 시 예외 가능)
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:16px;">
+          <span class="alert-icon">💡</span>
+          <div>글자는 <strong>고딕체류의 한글</strong>을 사용하고, 바탕색과 구별되는 색상으로 기재해야 합니다. 잉크가 쉽게 지워지지 않아야 합니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 광고 원칙 -->
+    <section class="section" id="ad">
+      <div class="section-header">
+        <div class="section-icon icon-teal">📢</div>
+        <div class="section-title-wrap">
+          <div class="section-label">Section 04</div>
+          <div class="section-title">온라인 상세페이지 광고 원칙</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <ul class="rule-list">
+          <li class="rule-item">
+            <div class="rule-num">01</div>
+            <div class="rule-content">
+              <div class="rule-title">허가된 효능·효과 범위 내에서만 표현</div>
+              <div class="rule-desc">허가증에 기재된 "세정·살균·얼룩·플라그 제거" 외의 효능을 암시하거나 주장하면 안 됩니다. 추가 효능을 광고하려면 허가 사항 변경 절차를 거쳐야 합니다.</div>
+              <span class="rule-tag">약사법 제68조</span>
+            </div>
+          </li>
+          <li class="rule-item">
+            <div class="rule-num">02</div>
+            <div class="rule-content">
+              <div class="rule-title">객관적 근거가 있는 내용만 기재</div>
+              <div class="rule-desc">임상·과학적으로 확인·증명할 수 없는 거짓·과장 광고는 금지입니다. 성분의 효능을 강조할 때도 공인된 근거가 있어야 합니다.</div>
+              <span class="rule-tag">의약품 등의 안전에 관한 규칙 별표7</span>
+            </div>
+          </li>
+          <li class="rule-item">
+            <div class="rule-num">03</div>
+            <div class="rule-content">
+              <div class="rule-title">의약품으로 오인될 수 있는 표현 금지</div>
+              <div class="rule-desc">의약외품은 의약품이 아닙니다. "치료", "처치", "진단", "처방" 등 의약품 고유의 용어를 사용하면 소비자를 오인시킬 수 있어 위반입니다.</div>
+              <span class="rule-tag">약사법 제61조</span>
+            </div>
+          </li>
+          <li class="rule-item">
+            <div class="rule-num">04</div>
+            <div class="rule-content">
+              <div class="rule-title">절대적·최상급 표현 금지</div>
+              <div class="rule-desc">"최고", "최초", "국내 최대 함량", "유일한" 등 절대적 표현은 과학적으로 입증하기 어렵고 소비자를 오인시킬 수 있어 사용이 금지됩니다.</div>
+              <span class="rule-tag">의약품광고 및 전문의약품 정보제공 가이드라인</span>
+            </div>
+          </li>
+          <li class="rule-item">
+            <div class="rule-num">05</div>
+            <div class="rule-content">
+              <div class="rule-title">의약전문가 추천·공인 표현 금지</div>
+              <div class="rule-desc">치과의사·약사 등 전문가가 추천·공인·사용하는 것처럼 표현하는 광고는 금지됩니다. 가운을 입은 인물 이미지도 전문가로 오인될 수 있어 주의가 필요합니다.</div>
+              <span class="rule-tag">광고심의기준 제3조</span>
+            </div>
+          </li>
+          <li class="rule-item">
+            <div class="rule-num">06</div>
+            <div class="rule-content">
+              <div class="rule-title">타 제품 비방 금지</div>
+              <div class="rule-desc">경쟁 제품과 직접 비교하거나 타 제품을 열등하게 보이도록 표현하는 광고는 사실 여부와 관계없이 금지됩니다.</div>
+              <span class="rule-tag">의약품 안전 규칙 별표7 제2호 마목</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ⑤ 금지 표현 -->
+    <section class="section" id="forbidden">
+      <div class="section-header">
+        <div class="section-icon icon-red">🚫</div>
+        <div class="section-title-wrap">
+          <div class="section-label">Section 05</div>
+          <div class="section-title">절대 사용 금지 표현 카테고리</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="compare-grid">
+          <div class="compare-box">
+            <div class="compare-header bad">🚫 사용 불가 표현</div>
+            <div class="compare-items">
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"치료", "처치", "진단", "처방"</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"세균 감염 예방", "구강 질환 예방"</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"항균 치료", "살균 치료"</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"최고", "최상", "국내 최대", "최초"</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"100% 보장", "완벽 살균 보증"</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"부작용 없음", "완전히 안전"</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"치과의사 추천", "의사가 인정한"</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>"임상적으로 검증" (근거 없이)</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>가운 입은 인물 이미지</span></div>
+              <div class="compare-item"><div class="dot dot-bad">✕</div><span>타 제품 비방, 직접 비교</span></div>
+            </div>
+          </div>
+          <div class="compare-box">
+            <div class="compare-header good">✅ 사용 가능 표현</div>
+            <div class="compare-items">
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"세정", "살균", "플라그 제거"</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"의치·교정기 청결 유지"</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"얼룩 제거에 도움"</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"효과적인 세정"</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"살균 효과" (허가된 효능)</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"천연 성분 함유"</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"의약외품 허가 제품"</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>"식약처 허가 의약외품"</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>실제 제품 이미지 활용</span></div>
+              <div class="compare-item"><div class="dot dot-good">✓</div><span>허가된 용법·용량 안내</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 성분 관련 주의 -->
+        <div id="ingredients" style="margin-top:24px;">
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:12px; color:var(--navy);">⚗️ 닥터덴 성분별 표현 주의사항</div>
+          <div class="alert alert-danger">
+            <span class="alert-icon">🚨</span>
+            <div>
+              <div class="alert-title">성분 효능 개별 강조 금지</div>
+              닥터덴에는 녹차엑스, 계피추출물, 프로폴리스, 알로에, 파파인, 프로테아제 등 천연 성분이 포함되어 있습니다. 그러나 이 성분들의 <strong>개별 의학적 효능을 별도로 광고하면 허가 범위 초과</strong>로 위반이 됩니다.
+            </div>
+          </div>
+          <table class="req-table" style="margin-top:12px;">
+            <thead>
+              <tr><th>성분</th><th>❌ 금지 표현</th><th>✅ 허용 표현</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>녹차엑스</td>
+                <td><span style="color:#b91c1c; font-size:0.82rem;">"항산화·항균 효과"</span></td>
+                <td><span style="color:var(--green); font-size:0.82rem;">"녹차 성분 함유"</span></td>
+              </tr>
+              <tr>
+                <td>프로폴리스추출물</td>
+                <td><span style="color:#b91c1c; font-size:0.82rem;">"세균 억제·면역 강화"</span></td>
+                <td><span style="color:var(--green); font-size:0.82rem;">"프로폴리스 성분 함유"</span></td>
+              </tr>
+              <tr>
+                <td>파파인 / 프로테아제</td>
+                <td><span style="color:#b91c1c; font-size:0.82rem;">"단백질 분해로 치주 치료"</span></td>
+                <td><span style="color:var(--green); font-size:0.82rem;">"효소 성분으로 세정 효과"</span></td>
+              </tr>
+              <tr>
+                <td>알로에 / 알로에베라</td>
+                <td><span style="color:#b91c1c; font-size:0.82rem;">"잇몸 염증 완화"</span></td>
+                <td><span style="color:var(--green); font-size:0.82rem;">"알로에 성분 함유"</span></td>
+              </tr>
+              <tr>
+                <td>계피추출물</td>
+                <td><span style="color:#b91c1c; font-size:0.82rem;">"천연 항균제"</span></td>
+                <td><span style="color:var(--green); font-size:0.82rem;">"계피 성분 함유"</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ 표현 비교표 -->
+    <section class="section" id="table">
+      <div class="section-header">
+        <div class="section-icon icon-green">⚖️</div>
+        <div class="section-title-wrap">
+          <div class="section-label">Section 06</div>
+          <div class="section-title">상세페이지 표현 변환 비교표</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">상세페이지 기획 시 직접 활용할 수 있는 표현 가이드입니다.</p>
+        <table class="expr-table">
+          <thead>
+            <tr>
+              <th style="width:36%">❌ 위반 표현</th>
+              <th style="width:36%">✅ 올바른 표현</th>
+              <th>위반 이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="bad-expr">"세균을 치료합니다"</span></td>
+              <td><span class="good-expr">"살균·세정에 도움을 줍니다"</span></td>
+              <td><span class="reason-text">의약품 용어 사용</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"구강 질환을 예방합니다"</span></td>
+              <td><span class="good-expr">"의치·교정기를 청결하게 유지"</span></td>
+              <td><span class="reason-text">허가 범위 초과</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"치과의사 추천 제품"</span></td>
+              <td><span class="good-expr">(삭제 또는 표현 변경)</span></td>
+              <td><span class="reason-text">전문가 추천 표현 금지</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"국내 최강 세정력"</span></td>
+              <td><span class="good-expr">"효과적인 세정 성능"</span></td>
+              <td><span class="reason-text">절대적 최상급 표현</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"완벽 살균 100% 보장"</span></td>
+              <td><span class="good-expr">"살균 효과"</span></td>
+              <td><span class="reason-text">효능 과장·보증 금지</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"부작용 없이 안전"</span></td>
+              <td><span class="good-expr">(사용상 주의사항 병기)</span></td>
+              <td><span class="reason-text">안전성 과장 금지</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"녹차·프로폴리스로 항균 치료"</span></td>
+              <td><span class="good-expr">"녹차·프로폴리스 성분 함유"</span></td>
+              <td><span class="reason-text">성분 개별 효능 과장</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"임상적으로 검증된 효과"</span></td>
+              <td><span class="good-expr">"식약처 허가 의약외품"</span></td>
+              <td><span class="reason-text">근거 없는 임상 주장</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"틀니 감염 치료에 효과"</span></td>
+              <td><span class="good-expr">"틀니 세정 및 살균"</span></td>
+              <td><span class="reason-text">허가 범위 초과 + 의약품 오인</span></td>
+            </tr>
+            <tr>
+              <td><span class="bad-expr">"어린이도 안심하고 사용"</span></td>
+              <td><span class="good-expr">(사용 대상 기재 없음, 주의사항만)</span></td>
+              <td><span class="reason-text">안전성 과장 / 허가 외 대상</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ⑦ 체크리스트 -->
+    <section class="section" id="checklist">
+      <div class="section-header">
+        <div class="section-icon icon-green">✅</div>
+        <div class="section-title-wrap">
+          <div class="section-label">Section 07</div>
+          <div class="section-title">패키지·상세페이지 최종 체크리스트</div>
+        </div>
+      </div>
+      <div class="section-body">
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:18px;">디자인 완성 전 아래 항목을 모두 확인하세요.</p>
+
+        <div style="font-weight:700; font-size:0.88rem; color:var(--navy); margin-bottom:10px;">📦 패키지 체크</div>
+        <div class="checklist" style="margin-bottom:20px;">
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">제품명 7pt 이상으로 표기</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">"의약외품" 문자 7pt 이상으로 명시</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">사용기한 정해진 형식으로 표기</div><div class="check-sub">예: 2027.03.13까지</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">제조업자 상호·주소 6pt 이상으로 기재</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">주성분(탄산수소나트륨, 에탄올) 및 분량 기재</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">효능·효과 허가된 문구 그대로 기재</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">용법·용량 허가된 문구 그대로 기재</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">사용상 주의사항 전체 기재 (또는 첨부문서 참조 표기)</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">저장방법 기재 (기밀용기, 실온 1~30℃)</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">품목허가번호 기재 (제 5149호)</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">글자체 고딕 계열 한글, 바탕색과 구별되는 색상</div></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="font-weight:700; font-size:0.88rem; color:var(--navy); margin-bottom:10px;">🖥️ 상세페이지 체크</div>
+        <div class="checklist">
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">효능·효과가 허가 범위(세정·살균·얼룩·플라그 제거) 내에 있는가</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">"치료", "처치", "진단" 등 의약품 용어 사용 여부 확인</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">"최고", "최초", "100%" 등 절대적 표현 제거</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">전문가(치과의사·약사 등) 추천·공인 표현 없는지 확인</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">가운 입은 인물 이미지 사용 여부 확인</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">성분별 개별 의학적 효능 강조 표현 없는지 확인</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">부작용 없음·완전 안전 등 안전성 과장 표현 없는지 확인</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">타 제품 비방·비교 표현 없는지 확인</div></div>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div><div class="check-text">상세페이지 어딘가에 "의약외품" 표기 포함</div></div>
+          </div>
+        </div>
+
+        <div class="alert alert-danger" style="margin-top:20px;">
+          <span class="alert-icon">🚨</span>
+          <div>
+            <div class="alert-title">위반 시 처벌 수위</div>
+            허위·과장 광고: 광고 업무 정지 1개월 이상 / 허가 범위 초과 효능 표현: 판매 중지 및 행정처분 / 의약품으로 오인시키는 표현: 약사법 위반 과태료 부과
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>닥터덴구강장치세정제</strong> 규제 준수 가이드<br>
+  허가번호 제5149호 · 식약처 고시 제2024-39호 기준 · 2025.03 작성<br>
+  본 문서는 참고용이며, 최종 광고물 제작 전 식약처 또는 법무 담당자의 검토를 권장합니다.
+</footer>
+
+</body>
+</html>
